@@ -1,0 +1,37 @@
+{% extends 'shoe/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        {% if user.customer.image %}
+                            <img src="{{ user.customer.image.url }}" alt="Avatar" class="rounded-circle img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/150" alt="Default Avatar" class="rounded-circle img-thumbnail">
+                        {% endif %}
+                    </div>
+                    <h3 class="card-title">{{ user.username }}</h3>
+                    <p class="text-muted mb-1">{{ user.get_full_name|default:"Полное имя не указано" }}</p>
+                    <p class="text-muted mb-1">{{ user.email }}</p>
+                    <p class="text-muted mb-1">{{ user.customer.phone|default:"Телефон не указан" }}</p>
+                    <p class="text-muted mb-4">{{ user.customer.address|default:"Адрес не указан" }}</p>
+                    
+                    <div class="d-grid gap-2 d-md-block">
+                        <a href="{% url 'update_profile' %}" class="btn btn-primary px-4">Редактировать профиль</a>
+                        <a href="#" class="btn btn-secondary px-4">Стать продавцом</a>
+                        <form action="{% url 'logout' %}" method="post" class="d-inline">
+                            <br>
+                            {% csrf_token %}
+                            <br>
+                            <button type="submit" class="btn btn-outline-danger px-4">Выйти из системы</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
