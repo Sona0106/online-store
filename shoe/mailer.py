@@ -5,8 +5,8 @@ from email.mime.multipart import MIMEMultipart
 
 class EmailSender:
     def __init__(self, smtp_server="smtp.mailersend.net", port=587):
-        self.sender = "MS_UPUx9R@test-y7zpl98xdzp45vx6.mlsender.net"
-        self.password = "mssp.HIleML3.jpzkmgqe27yg059v.v8M7FvA"
+        self.sender = "akubovasona999@gmail.com"
+        self.password = "Exol-1485"
         self.smtp_server = smtp_server
         self.port = port
         self.context = ssl.create_default_context()
