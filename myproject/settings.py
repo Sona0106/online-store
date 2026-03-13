@@ -117,6 +117,9 @@ USE_TZ = True
 
 LOGIN_URL = "/login"
 
+DEBUG = False  # Set to False for production
+ALLOWED_HOSTS = ["blackshoe.ru", "www.blackshoe.ru", "144.31.96.110"]
+
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
